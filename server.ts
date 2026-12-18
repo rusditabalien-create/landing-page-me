@@ -40,8 +40,14 @@ const UPLOADS_ROOT = path.join(PRIVATE_ROOT, "uploads");
 const PREVIEWS_ROOT = path.join(PRIVATE_ROOT, "previews");
 const PORTFOLIO_FILE = path.join(PRIVATE_ROOT, "portfolio.json");
 const ADMIN_AUTH_FILE = path.join(PRIVATE_ROOT, "admin-auth.json");
-const PORT = Number(process.env.PORT ?? 3000);
-const HOST = process.env.HOST ?? "127.0.0.1";
+const configuredPort = Number.parseInt(process.env.PORT ?? "", 10);
+const PORT =
+  Number.isInteger(configuredPort) &&
+  configuredPort > 0 &&
+  configuredPort <= 65535
+    ? configuredPort
+    : 3000;
+const HOST = process.env.HOST || "0.0.0.0";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "";
 const SESSION_SECRET =
   process.env.SESSION_SECRET || randomBytes(32).toString("hex");
