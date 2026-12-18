@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.npmrc
+private_storage/
+*.log
+
+# Credentials and private key material
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local databases and uploaded documents
+*.db
+*.sqlite
+*.sqlite3
+*.docx
+*.pdf
